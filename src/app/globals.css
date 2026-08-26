@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial,
+    "Noto Sans Khmer", sans-serif;
+}
+
+/* Leaflet renders into global DOM (outside React), so these live in globals. */
+.leaflet-container {
+  background: #eef2f4;
+  font: inherit;
+}
+
+/* Permanent plot-code labels: strip the default tooltip chrome. */
+.leaflet-tooltip.plot-label {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  color: #0f172a;
+  font-weight: 700;
+  font-size: 12px;
+}
+.leaflet-tooltip.plot-label::before {
+  display: none;
+}
